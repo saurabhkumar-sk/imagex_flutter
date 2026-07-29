@@ -1,1 +1,1 @@
-enum ImageType {asset,network,svg,file}
+enum ImageType { asset, network, svg, file }

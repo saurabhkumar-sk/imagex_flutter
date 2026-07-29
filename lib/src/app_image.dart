@@ -60,7 +60,8 @@ class ImageX extends StatelessWidget {
   }
 
   /// Determines if the path points to an SVG file.
-  bool get _isSvg => path.toLowerCase().endsWith('.svg') || type == ImageType.svg;
+  bool get _isSvg =>
+      path.toLowerCase().endsWith('.svg') || type == ImageType.svg;
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +86,8 @@ class ImageX extends StatelessWidget {
         if (onTap != null) onTap!();
         if (useImageViewer) {
           final List<String> images = imageList ?? [path];
-          final int initialIndex = (imageList != null && imageList!.contains(path))
+          final int initialIndex =
+              (imageList != null && imageList!.contains(path))
               ? imageList!.indexOf(path)
               : 0;
           openImageViewer(context, images, initialIndex);
@@ -143,7 +145,8 @@ class ImageX extends StatelessWidget {
           fit: fit,
           colorFilter: svgColor,
           headers: httpHeaders,
-          placeholderBuilder: (_) => placeholder ?? _defaultPlaceholder(context),
+          placeholderBuilder: (_) =>
+              placeholder ?? _defaultPlaceholder(context),
         );
       case ImageType.file:
         final cleanPath = path.replaceFirst('file://', '');
@@ -153,7 +156,8 @@ class ImageX extends StatelessWidget {
           height: height,
           fit: fit,
           colorFilter: svgColor,
-          placeholderBuilder: (_) => placeholder ?? _defaultPlaceholder(context),
+          placeholderBuilder: (_) =>
+              placeholder ?? _defaultPlaceholder(context),
         );
       case ImageType.asset:
       default:
@@ -163,7 +167,8 @@ class ImageX extends StatelessWidget {
           height: height,
           fit: fit,
           colorFilter: svgColor,
-          placeholderBuilder: (_) => placeholder ?? _defaultPlaceholder(context),
+          placeholderBuilder: (_) =>
+              placeholder ?? _defaultPlaceholder(context),
         );
     }
   }

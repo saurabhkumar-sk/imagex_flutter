@@ -15,11 +15,10 @@ A reusable Flutter image widget that simplifies handling different image sources
 
 Add `imagex` to your `pubspec.yaml`:
 
+
 ```yaml
 dependencies:
-  imagex:
-    path: ../imagex # If using locally, or use the version if published
-```
+  imagex: ^1.0.0
 
 Then run:
 ```bash

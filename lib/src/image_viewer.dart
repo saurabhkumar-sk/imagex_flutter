@@ -16,18 +16,13 @@ void openImageViewer(
   }
 
   // Make sure initialIndex is valid
-  final safeInitialIndex = initialIndex.clamp(
-    0,
-    validImages.length - 1,
-  );
+  final safeInitialIndex = initialIndex.clamp(0, validImages.length - 1);
 
   Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (context) => _ImageViewer(
-        images: validImages,
-        initialIndex: safeInitialIndex,
-      ),
+      builder: (context) =>
+          _ImageViewer(images: validImages, initialIndex: safeInitialIndex),
       fullscreenDialog: true,
     ),
   );
@@ -37,10 +32,7 @@ class _ImageViewer extends StatefulWidget {
   final List<String> images;
   final int initialIndex;
 
-  const _ImageViewer({
-    required this.images,
-    required this.initialIndex,
-  });
+  const _ImageViewer({required this.images, required this.initialIndex});
 
   @override
   State<_ImageViewer> createState() => _ImageViewerState();
@@ -56,9 +48,7 @@ class _ImageViewerState extends State<_ImageViewer> {
 
     _currentIndex = widget.initialIndex;
 
-    _pageController = PageController(
-      initialPage: widget.initialIndex,
-    );
+    _pageController = PageController(initialPage: widget.initialIndex);
   }
 
   @override
@@ -75,19 +65,14 @@ class _ImageViewerState extends State<_ImageViewer> {
         backgroundColor: Colors.black,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
-            Icons.close,
-            color: Colors.white,
-          ),
+          icon: const Icon(Icons.close, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         // Show image counter only when multiple images exist
         title: widget.images.length > 1
             ? Text(
                 '${_currentIndex + 1} / ${widget.images.length}',
-                style: const TextStyle(
-                  color: Colors.white,
-                ),
+                style: const TextStyle(color: Colors.white),
               )
             : null,
       ),
@@ -104,10 +89,7 @@ class _ImageViewerState extends State<_ImageViewer> {
             minScale: 1.0,
             maxScale: 10.0,
             child: Center(
-              child: ImageX(
-                path: widget.images[index],
-                fit: BoxFit.contain,
-              ),
+              child: ImageX(path: widget.images[index], fit: BoxFit.contain),
             ),
           );
         },
