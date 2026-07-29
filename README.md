@@ -21,7 +21,6 @@ dependencies:
   imagex: ^1.0.0
 
 Then run:
-```bash
 flutter pub get
 ```
 
