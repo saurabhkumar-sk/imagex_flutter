@@ -2,6 +2,8 @@
 
 A reusable Flutter image widget that simplifies handling different image sources (Asset, Network, SVG, and File) with built-in support for caching, placeholders, error widgets, and border radius.
 
+Documentation : https://medium.com/@saurabhkumar91536/mastering-images-in-flutter-one-widget-to-rule-them-all-8e6880dbf4e9
+
 ## Features
 
 - **Multi-source Support**: Seamlessly switch between Asset, Network, File, and SVG.
