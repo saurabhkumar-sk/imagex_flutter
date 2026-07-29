@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'app_image.dart';
+import 'imagex.dart';
 
 /// Opens an image viewer for the given list of images using standard Navigator.
 void openImageViewer(

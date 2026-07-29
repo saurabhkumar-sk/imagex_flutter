@@ -1,10 +1,10 @@
-name: imagex
+name: imagex_flutter
 description: A reusable Flutter image widget for asset, network, SVG, and file images.
 version: 0.0.1
 
-homepage: https://github.com/saurabhkumar-sk/imagex
-repository: https://github.com/saurabhkumar-sk/imagex
-issue_tracker: https://github.com/saurabhkumar-sk/imagex/issues
+homepage: https://github.com/saurabhkumar-sk/imagex_flutter
+repository: https://github.com/saurabhkumar-sk/imagex_flutter
+issue_tracker: https://github.com/saurabhkumar-sk/imagex_flutter/issues
 
 environment:
   sdk: ^3.10.4

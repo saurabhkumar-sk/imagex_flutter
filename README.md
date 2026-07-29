@@ -1,4 +1,4 @@
-# ImageX
+# ImageX Flutter
 
 A reusable Flutter image widget that simplifies handling different image sources (Asset, Network, SVG, and File) with built-in support for caching, placeholders, error widgets, and border radius.
 
@@ -13,14 +13,15 @@ A reusable Flutter image widget that simplifies handling different image sources
 
 ## Getting started
 
-Add `imagex` to your `pubspec.yaml`:
-
+Add `imagex_flutter` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  imagex: ^1.0.0
+  imagex_flutter: ^0.0.1
+```
 
 Then run:
+```bash
 flutter pub get
 ```
 
@@ -29,7 +30,7 @@ flutter pub get
 ### Simple Usage (Auto-detection)
 
 ```dart
-import 'package:imagex/imagex.dart';
+import 'package:imagex_flutter/imagex_flutter.dart';
 
 // Network Image
 ImageX(path: 'https://example.com/image.png')

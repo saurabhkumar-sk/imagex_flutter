@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:imagex/imagex.dart';
+import 'package:imagex_flutter/imagex_flutter.dart';
 
 void main() {
   runApp(const MyApp());
@@ -31,44 +31,44 @@ class ImageXExample extends StatelessWidget {
         title: const Text('ImageX Example'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+      body: const SingleChildScrollView(
+        padding: EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Network Image',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 8),
-            const ImageX(
+            SizedBox(height: 8),
+            ImageX(
               path:
-                  'https://raw.githubusercontent.com/saurabhkumar-sk/imagex/main/example/assets/demo_image.png',
+                  'https://raw.githubusercontent.com/saurabhkumar-sk/imagex_flutter/main/example/assets/demo_image.png',
               height: 200,
               width: double.infinity,
               fit: BoxFit.cover,
               borderRadius: 12,
               useImageViewer: true,
             ),
-            const SizedBox(height: 24),
-            const Text(
+            SizedBox(height: 24),
+            Text(
               'SVG Image (Network)',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 8),
-            const ImageX(
+            SizedBox(height: 8),
+            ImageX(
               path:
                   'https://raw.githubusercontent.com/dnfield/flutter_svg/7d374d7107561aa038166d1363666579df646091/example/assets/flutter_logo.svg',
               height: 100,
               width: 100,
             ),
-            const SizedBox(height: 24),
-            const Text(
+            SizedBox(height: 24),
+            Text(
               'Image with Viewer (Gallery)',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 8),
-            const ImageX(
+            SizedBox(height: 8),
+            ImageX(
               path: 'https://picsum.photos/id/237/400/300',
               height: 200,
               width: double.infinity,
@@ -81,20 +81,20 @@ class ImageXExample extends StatelessWidget {
                 'https://picsum.photos/id/239/800/600',
               ],
             ),
-            const SizedBox(height: 24),
-            const Text(
+            SizedBox(height: 24),
+            Text(
               'Error Handling',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 8),
-            const ImageX(
+            SizedBox(height: 8),
+            ImageX(
               path: 'https://invalid-url.com/image.png',
               height: 100,
               width: 100,
               borderRadius: 8,
             ),
-            const SizedBox(height: 40),
-            const Center(
+            SizedBox(height: 40),
+            Center(
               child: Text(
                 'Note: Asset and File images require setup in pubspec.yaml and local files.',
                 textAlign: TextAlign.center,

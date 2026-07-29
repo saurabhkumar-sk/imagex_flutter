@@ -1,14 +1,14 @@
 name: imagex_example
-description: Demonstrates how to use the imagex package.
+description: Demonstrates how to use the imagex_flutter package.
 publish_to: 'none'
 
 environment:
-  sdk: ^3.10.4
+  sdk: '>=3.10.4 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  imagex:
+  imagex_flutter:
     path: ../
 
 dev_dependencies:
