@@ -1,7 +1,11 @@
-```md
-## 0.0.1
+```mdChangelog
 
-- Initial release
-- Added network image support
-- Added asset image support
-- Added SVG support
+0.0.2
+ ├─ Added GitHub Actions CI workflow.
+ ├─ Improved package documentation.
+ └─ Added image viewer improvements.
+
+0.0.1
+ ├─ Initial release.
+ ├─ Added ImageX widget.
+ └─ Added support for Asset, Network, SVG, and File images..
