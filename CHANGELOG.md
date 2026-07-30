@@ -1,7 +1,9 @@
 ```mdChangelog
 
 0.0.3
-  └─ Added GitHub Actions CI workflow.
+ ├─ Added shimmer effect as default placeholder.
+ ├─ Added support for Memory images (Uint8List).
+ └─ Added GitHub Actions CI workflow.
  
 0.0.2
  ├─ Added GitHub Actions CI workflow.

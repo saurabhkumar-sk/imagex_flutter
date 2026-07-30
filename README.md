@@ -31,11 +31,12 @@ A reusable Flutter image widget that simplifies handling different image sources
 
 ## Features
 
-- **Multi-source Support**: Seamlessly switch between Asset, Network, File, and SVG.
-- **Auto-detection**: Automatically detects image type based on the path (URL, file path, or asset path).
+- **Multi-source Support**: Seamlessly switch between Asset, Network, File, Memory, and SVG.
+- **Auto-detection**: Automatically detects image type based on the path (URL, file path, or asset path) or provided bytes.
 - **SVG Support**: Built-in SVG rendering for all sources.
 - **Caching**: Uses `cached_network_image` for efficient network image loading and caching.
 - **Easy Styling**: Apply `borderRadius`, `fit`, `width`, `height`, and `colorFilter` (for SVGs) easily.
+- **Shimmer Effect**: Built-in shimmer effect placeholder that automatically matches image dimensions and border radius.
 - **Customizable**: Provide custom `placeholder` and `errorWidget`.
 
 ## Getting started
@@ -67,6 +68,9 @@ ImageX(path: 'assets/images/logo.png')
 
 // SVG Image (Asset)
 ImageX(path: 'assets/images/icon.svg')
+
+// Memory Image
+ImageX(bytes: myUint8List)
 ```
 
 ### Advanced Usage
@@ -74,14 +78,15 @@ ImageX(path: 'assets/images/icon.svg')
 ```dart
 ImageX(
   path: 'https://example.com/image.png',
+  // or use bytes for memory images
+  // bytes: myUint8List, 
   width: 100,
   height: 100,
   borderRadius: 12.0,
   fit: BoxFit.cover,
-  placeholder: CircularProgressIndicator(),
   errorWidget: Icon(Icons.error),
 )
-```
+``````
 
 ### SVG with Color Filter
 

@@ -1,13 +1,16 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:shimmer/shimmer.dart';
 import 'image_type.dart';
 import 'image_viewer.dart';
 
 /// A universal image widget that supports Asset, Network, File, and SVG images.
 class ImageX extends StatelessWidget {
-  final String path;
+  final String? path;
+  final Uint8List? bytes;
   final double? width;
   final double? height;
   final BoxFit fit;
@@ -29,7 +32,8 @@ class ImageX extends StatelessWidget {
 
   const ImageX({
     super.key,
-    required this.path,
+    this.path,
+    this.bytes,
     this.width,
     this.height,
     this.fit = BoxFit.contain,
@@ -44,16 +48,18 @@ class ImageX extends StatelessWidget {
     this.onTap,
     this.useImageViewer = false,
     this.imageList,
-  });
+  }) : assert(path != null || bytes != null, 'Either path or bytes must be provided');
 
-  /// Detects the source of the image (Network, File, or Asset).
+  /// Detects the source of the image (Network, File, Asset, or Memory).
   ImageType _detectSource() {
     if (type != null && type != ImageType.svg) return type!;
+    if (bytes != null) return ImageType.memory;
 
-    if (path.startsWith('http://') || path.startsWith('https://')) {
+    final currentPath = path ?? '';
+    if (currentPath.startsWith('http://') || currentPath.startsWith('https://')) {
       return ImageType.network;
     }
-    if (path.startsWith('/') || path.startsWith('file://')) {
+    if (currentPath.startsWith('/') || currentPath.startsWith('file://')) {
       return ImageType.file;
     }
     return ImageType.asset;
@@ -61,7 +67,7 @@ class ImageX extends StatelessWidget {
 
   /// Determines if the path points to an SVG file.
   bool get _isSvg =>
-      path.toLowerCase().endsWith('.svg') || type == ImageType.svg;
+      (path?.toLowerCase().endsWith('.svg') ?? false) || type == ImageType.svg;
 
   @override
   Widget build(BuildContext context) {
@@ -85,10 +91,10 @@ class ImageX extends StatelessWidget {
       onTap: () {
         if (onTap != null) onTap!();
         if (useImageViewer) {
-          final List<String> images = imageList ?? [path];
+          final List<String> images = imageList ?? [path ?? ""];
           final int initialIndex =
               (imageList != null && imageList!.contains(path))
-              ? imageList!.indexOf(path)
+              ? imageList!.indexOf(path ?? "")
               : 0;
           openImageViewer(context, images, initialIndex);
         }
@@ -101,7 +107,7 @@ class ImageX extends StatelessWidget {
     switch (source) {
       case ImageType.network:
         return CachedNetworkImage(
-          imageUrl: path,
+          imageUrl: path!,
           width: width,
           height: height,
           fit: fit,
@@ -111,9 +117,19 @@ class ImageX extends StatelessWidget {
           errorWidget: (_, _, _) => errorWidget ?? _defaultErrorWidget(),
         );
       case ImageType.file:
-        final cleanPath = path.replaceFirst('file://', '');
+        final cleanPath = path!.replaceFirst('file://', '');
         return Image.file(
           File(cleanPath),
+          width: width,
+          height: height,
+          fit: fit,
+          color: color,
+          scale: scale ?? 1.0,
+          errorBuilder: (_, _, _) => errorWidget ?? _defaultErrorWidget(),
+        );
+      case ImageType.memory:
+        return Image.memory(
+          bytes!,
           width: width,
           height: height,
           fit: fit,
@@ -124,7 +140,7 @@ class ImageX extends StatelessWidget {
       case ImageType.asset:
       default:
         return Image.asset(
-          path,
+          path!,
           width: width,
           height: height,
           fit: fit,
@@ -139,7 +155,7 @@ class ImageX extends StatelessWidget {
     switch (source) {
       case ImageType.network:
         return SvgPicture.network(
-          path,
+          path!,
           width: width,
           height: height,
           fit: fit,
@@ -149,9 +165,19 @@ class ImageX extends StatelessWidget {
               placeholder ?? _defaultPlaceholder(context),
         );
       case ImageType.file:
-        final cleanPath = path.replaceFirst('file://', '');
+        final cleanPath = path!.replaceFirst('file://', '');
         return SvgPicture.file(
           File(cleanPath),
+          width: width,
+          height: height,
+          fit: fit,
+          colorFilter: svgColor,
+          placeholderBuilder: (_) =>
+              placeholder ?? _defaultPlaceholder(context),
+        );
+      case ImageType.memory:
+        return SvgPicture.memory(
+          bytes!,
           width: width,
           height: height,
           fit: fit,
@@ -162,7 +188,7 @@ class ImageX extends StatelessWidget {
       case ImageType.asset:
       default:
         return SvgPicture.asset(
-          path,
+          path!,
           width: width,
           height: height,
           fit: fit,
@@ -174,13 +200,17 @@ class ImageX extends StatelessWidget {
   }
 
   Widget _defaultPlaceholder(BuildContext context) {
-    return Center(
-      child: SizedBox(
-        width: 24,
-        height: 24,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          color: Theme.of(context).primaryColor.withValues(alpha: 0.5),
+    return Shimmer.fromColors(
+      baseColor: Colors.grey[300]!,
+      highlightColor: Colors.grey[100]!,
+      child: Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: borderRadius != null
+              ? BorderRadius.circular(borderRadius!)
+              : BorderRadius.zero,
         ),
       ),
     );
