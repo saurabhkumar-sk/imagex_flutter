@@ -2,6 +2,9 @@ name: Publish Package
 
 on:
   push:
+    branches:
+      - main
+      - master
     tags:
       - 'v*'
 
@@ -29,7 +32,7 @@ jobs:
         run: flutter test
 
       - name: Validate package
-        run: dart pub publish --dry-run
+        run: flutter pub publish --dry-run
 
       - name: Publish package
-        run: dart pub publish --force
+        run: flutter pub publish --force
