@@ -13,7 +13,6 @@ jobs:
   publish:
     name: Publish to pub.dev
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,8 +25,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Run Tests
+        run: flutter test
+
       - name: Validate package
         run: dart pub publish --dry-run
 
       - name: Publish package
-        run: dart pub publish
+        run: dart pub publish --force
