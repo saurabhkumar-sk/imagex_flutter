@@ -2,11 +2,10 @@ name: Publish Package
 
 on:
   push:
-    branches:
-      - main
-      - master
     tags:
       - 'v*'
+
+  workflow_dispatch:
 
 permissions:
   id-token: write
@@ -16,9 +15,10 @@ jobs:
   publish:
     name: Publish to pub.dev
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -32,7 +32,7 @@ jobs:
         run: flutter test
 
       - name: Validate package
-        run: flutter pub publish --dry-run
+        run: dart pub publish --dry-run
 
       - name: Publish package
-        run: flutter pub publish --force
+        run: dart pub publish --force
