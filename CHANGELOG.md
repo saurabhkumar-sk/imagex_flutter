@@ -1,5 +1,8 @@
 ```mdChangelog
 
+0.0.3
+  └─ Added GitHub Actions CI workflow.
+ 
 0.0.2
  ├─ Added GitHub Actions CI workflow.
  ├─ Improved package documentation.
