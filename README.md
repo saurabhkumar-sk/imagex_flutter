@@ -2,8 +2,18 @@
 
 A reusable Flutter image widget that simplifies handling different image sources (Asset, Network, SVG, and File) with built-in support for caching, placeholders, error widgets, and border radius.
 
-Documentation : https://medium.com/@saurabhkumar91536/mastering-images-in-flutter-one-widget-to-rule-them-all-8e6880dbf4e9
+## 📦 imagex_flutter
 
+[![pub package](https://img.shields.io/pub/v/imagex_flutter.svg)](https://pub.dev/packages/imagex_flutter)
+[![Pub Likes](https://img.shields.io/pub/likes/imagex_flutter)](https://pub.dev/packages/imagex_flutter)
+[![Pub Points](https://img.shields.io/pub/points/imagex_flutter)](https://pub.dev/packages/imagex_flutter)
+
+### 📚 Resources
+
+- 📦 **Pub.dev:** https://pub.dev/packages/imagex_flutter
+- 📖 **Documentation:** https://medium.com/@saurabhkumar91536/mastering-images-in-flutter-one-widget-to-rule-them-all-8e6880dbf4e9
+
+> Learn how to build high-performance, feature-rich image loading in Flutter with `imagex_flutter`, including caching, placeholders, shimmer effects, retry mechanisms, SVG support, and more.
 ## Features
 
 - **Multi-source Support**: Seamlessly switch between Asset, Network, File, and SVG.
