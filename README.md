@@ -11,18 +11,13 @@ A reusable Flutter image widget that simplifies handling different image sources
 ### 📚 Resources
 
 - 📦 **Pub.dev:** https://pub.dev/packages/imagex_flutter
-- 📖 **Documentation:** https://medium.com/@saurabhkumar91536/mastering-images-in-flutter-one-widget-to-rule-them-all-8e6880dbf4e9
+- 📖 **Documentation:** https://saurabhkumar-sk.github.io/portfolio/projects/imagex-flutter
 
 > Learn how to build high-performance, feature-rich image loading in Flutter with `imagex_flutter`, including caching, placeholders, shimmer effects, retry mechanisms, SVG support, and more.
 
 <a id="demo"></a>
 
 ## 🎥 Demo
-
-<p align="center">
-  <img src="assets/demo.gif" alt="imagex_flutter Demo" width="900">
-</p>
-
 <p align="center">
   <a href="https://github.com/user-attachments/assets/cd3647e9-ce9d-4206-ba5c-2464a9d35148">
     <img src="https://img.shields.io/badge/▶️-Watch%20Full%20Demo-blue?style=for-the-badge" alt="Watch Full Demo">
