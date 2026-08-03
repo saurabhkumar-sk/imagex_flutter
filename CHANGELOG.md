@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.4
+ └─ Enhanced documentation.
+
 ## 0.0.3
  ├─ Added shimmer effect as default placeholder.
  ├─ Added support for Memory images (Uint8List).
