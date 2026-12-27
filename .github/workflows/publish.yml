@@ -5,17 +5,14 @@ on:
     tags:
       - 'v*'
 
-  workflow_dispatch:
-
 permissions:
-  id-token: write
   contents: read
 
 jobs:
-  publish:
-    name: Publish to pub.dev
+  test:
+    name: Test package
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -23,16 +20,22 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          channel: 'stable'
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Run Tests
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Run tests
         run: flutter test
 
-      - name: Validate package
-        run: dart pub publish --dry-run
-
-      - name: Publish package
-        run: dart pub publish --force
+  publish:
+    name: Publish to pub.dev
+    needs: [test]
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      use-flutter: true
