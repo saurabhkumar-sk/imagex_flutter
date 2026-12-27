@@ -1,38 +1,34 @@
 # ImageX Flutter
 
-A reusable Flutter image widget that simplifies handling different image sources (Asset, Network, SVG, and File) with built-in support for caching, placeholders, error widgets, and border radius.
+A reusable Flutter image widget supporting Asset, Network, File, Memory, Base64 / data URI, and SVG images with caching, shimmer placeholders, retry, theming, accessibility, avatar helpers, Web/Wasm compatibility, and a full-screen image viewer.
 
-## 📦 imagex_flutter
+## imagex_flutter
 
 [![pub package](https://img.shields.io/pub/v/imagex_flutter.svg)](https://pub.dev/packages/imagex_flutter)
 [![Pub Likes](https://img.shields.io/pub/likes/imagex_flutter)](https://pub.dev/packages/imagex_flutter)
 [![Pub Points](https://img.shields.io/pub/points/imagex_flutter)](https://pub.dev/packages/imagex_flutter)
 
-### 📚 Resources
+### Resources
 
-- 📦 **Pub.dev:** https://pub.dev/packages/imagex_flutter
-- 📖 **Documentation:** https://saurabhkumar-sk.github.io/portfolio/projects/imagex-flutter
-
-> Learn how to build high-performance, feature-rich image loading in Flutter with `imagex_flutter`, including caching, placeholders, shimmer effects, retry mechanisms, SVG support, and more.
-
-<a id="demo"></a>
-
-## 🎥 Demo
-<p align="center">
-  <a href="https://github.com/user-attachments/assets/cd3647e9-ce9d-4206-ba5c-2464a9d35148">
-    <img src="https://img.shields.io/badge/▶️-Watch%20Full%20Demo-blue?style=for-the-badge" alt="Watch Full Demo">
-  </a>
-</p>
+- **Pub.dev:** https://pub.dev/packages/imagex_flutter
+- **Documentation:** https://saurabhkumar-sk.github.io/portfolio/projects/imagex-flutter
 
 ## Features
 
-- **Multi-source Support**: Seamlessly switch between Asset, Network, File, Memory, and SVG.
-- **Auto-detection**: Automatically detects image type based on the path (URL, file path, or asset path) or provided bytes.
-- **SVG Support**: Built-in SVG rendering for all sources.
-- **Caching**: Uses `cached_network_image` for efficient network image loading and caching.
-- **Easy Styling**: Apply `borderRadius`, `fit`, `width`, `height`, and `colorFilter` (for SVGs) easily.
-- **Shimmer Effect**: Built-in shimmer effect placeholder that automatically matches image dimensions and border radius.
-- **Customizable**: Provide custom `placeholder` and `errorWidget`.
+- **Multi-source support**: Asset, Network, File (IO platforms with Web/Wasm-safe fallback), Memory (`Uint8List`), Base64 / `data:` URIs, and SVG.
+- **Smart auto-detection**: Detects URLs, Unix & Windows file paths, `file://` URIs, `data:` URIs, and `.svg` URLs even with query parameters or fragments.
+- **Caching & performance**: Disk/memory caching for network raster images (`cached_network_image` `4.x`) and network SVGs (`flutter_cache_manager`), `memCacheWidth`/`memCacheHeight`, `maxWidthDiskCache`/`maxHeightDiskCache`, `cacheKey`, `cacheManager`, `minFrameDuration`, `ImageX.precache`, and `ImageX.evictCache`.
+- **Placeholders, progress & retry**: Dark-mode-aware shimmer placeholder, custom `progressBuilder`, built-in `enableRetry` action, and once-per-failure `onError` callback.
+- **SVG support**: `errorBuilder` fallback on all SVG sources, `svgColor`, `svgTheme`, `package`, and disk caching for network SVGs.
+- **Styling & avatars**: `borderRadius` / `customBorderRadius`, `shape`, `border`, `backgroundColor`, `boxShadow`, `padding`, `alignment`, `colorBlendMode`, `aspectRatio`, `thumbnailUrl`, and `ImageX.avatar` (initials fallback + status badge).
+- **Accessibility**: `semanticLabel`, `excludeFromSemantics`, and no unnecessary `GestureDetector` wrapper when non-interactive.
+- **App-wide config**: `ImageXConfig` (`InheritedWidget`) for default placeholders, error widgets, shimmer colors, headers, cache manager, durations, retry, and SVG theme.
+- **Full-screen viewer**: Zoom-aware `PageView` physics, double-tap zoom, swipe-down to dismiss, `Hero` animations, captions, thumbnail strip, custom `overlayBuilder`, and `openImageViewerItems` for rich/in-memory items.
+
+## Requirements
+
+- Dart `^3.12.0`
+- Flutter `>=3.44.0`
 
 ## Getting started
 
@@ -40,80 +36,123 @@ Add `imagex_flutter` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  imagex_flutter: ^0.0.1
+  imagex_flutter: ^0.1.0
 ```
 
 Then run:
+
 ```bash
 flutter pub get
 ```
 
 ## Usage
 
-### Simple Usage (Auto-detection)
+### Simple & Named Constructors
 
 ```dart
 import 'package:imagex_flutter/imagex_flutter.dart';
 
-// Network Image
-ImageX(path: 'https://example.com/image.png')
+// Auto-detection
+ImageX(path: 'https://example.com/image.png');
+ImageX(path: 'assets/images/logo.png');
+ImageX(path: 'https://cdn.example.com/icon.svg?v=2');
+ImageX(bytes: myUint8List);
 
-// Asset Image
-ImageX(path: 'assets/images/logo.png')
-
-// SVG Image (Asset)
-ImageX(path: 'assets/images/icon.svg')
-
-// Memory Image
-ImageX(bytes: myUint8List)
-```
-
-### Advanced Usage
-
-```dart
-ImageX(
-  path: 'https://example.com/image.png',
-  // or use bytes for memory images
-  // bytes: myUint8List, 
-  width: 100,
-  height: 100,
-  borderRadius: 12.0,
+// Explicit named constructors
+ImageX.network(
+  'https://example.com/photo.jpg',
+  thumbnailUrl: 'https://example.com/photo_thumb.jpg',
+  width: 240,
+  aspectRatio: 16 / 9,
   fit: BoxFit.cover,
-  errorWidget: Icon(Icons.error),
-)
-``````
+  borderRadius: 12,
+  memCacheWidth: 480,
+  enableRetry: true,
+  progressBuilder: (context, progress) =>
+      Center(child: CircularProgressIndicator(value: progress)),
+);
 
-### SVG with Color Filter
-
-```dart
-ImageX(
+ImageX.asset('icons/logo.png', package: 'my_design_system');
+ImageX.file('/path/to/local/image.png');
+ImageX.memory(myUint8List);
+ImageX.base64('data:image/png;base64,iVBORw0KGgo...');
+ImageX.svg(
   path: 'assets/icons/home.svg',
-  svgColor: ColorFilter.mode(Colors.blue, BlendMode.srcIn),
-)
+  svgColor: const ColorFilter.mode(Colors.blue, BlendMode.srcIn),
+  svgTheme: const SvgTheme(currentColor: Colors.blue),
+);
 ```
 
-### Full-screen Image Viewer
-
-`ImageX` has a built-in image viewer. You can enable it by setting `useImageViewer: true`.
+### Avatar with Initials Fallback & Badge
 
 ```dart
-// Single image viewer
-ImageX(
-  path: 'https://example.com/image.png',
-  useImageViewer: true,
-)
+ImageX.avatar(
+  path: user.avatarUrl, // nullable - falls back to initials when null/failed
+  name: 'Saurabh Kumar',
+  size: 56,
+  border: Border.all(color: Colors.white, width: 2),
+  badge: Container(
+    width: 14,
+    height: 14,
+    decoration: BoxDecoration(
+      color: Colors.green,
+      shape: BoxShape.circle,
+      border: Border.all(color: Colors.white, width: 2),
+    ),
+  ),
+);
+```
 
-// Gallery (multiple images)
-ImageX(
-  path: 'https://example.com/image1.png',
+### Global Configuration
+
+```dart
+ImageXConfig(
+  data: ImageXConfigData(
+    enableRetry: true,
+    cacheNetworkSvg: true,
+    httpHeaders: const {'Authorization': 'Bearer <token>'},
+    fadeInDuration: const Duration(milliseconds: 300),
+    shimmerBaseColor: Colors.grey.shade300,
+    shimmerHighlightColor: Colors.grey.shade100,
+  ),
+  child: const MyApp(),
+);
+```
+
+### Full-Screen Image Viewer
+
+```dart
+ImageX.network(
+  'https://example.com/image1.png',
+  heroTag: 'gallery-1',
   useImageViewer: true,
-  imageList: [
+  showViewerThumbnails: true,
+  imageList: const [
     'https://example.com/image1.png',
     'https://example.com/image2.png',
-    'https://example.com/image3.png',
   ],
-)
+  viewerCaptions: const ['First photo', 'Second photo'],
+);
+
+// Or open programmatically with rich items (including memory bytes):
+openImageViewerItems(
+  context,
+  [
+    ImageViewerItem(path: 'https://example.com/a.png', caption: 'Remote'),
+    ImageViewerItem(bytes: myBytes, caption: 'In-memory'),
+  ],
+  0,
+  showThumbnailStrip: true,
+);
 ```
+
+### Precaching & Cache Eviction
+
+```dart
+await ImageX.precache(context, path: 'https://example.com/hero.jpg');
+await ImageX.evictCache('https://example.com/hero.jpg');
+```
+
 ## Additional information
 
-For issues or contributions, please visit the repository.
+For issues or contributions, please visit the [GitHub repository](https://github.com/saurabhkumar-sk/imagex_flutter).
