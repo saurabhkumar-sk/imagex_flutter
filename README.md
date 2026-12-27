@@ -36,7 +36,7 @@ Add `imagex_flutter` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  imagex_flutter: ^0.1.0
+  imagex_flutter: ^0.1.1
 ```
 
 Then run:

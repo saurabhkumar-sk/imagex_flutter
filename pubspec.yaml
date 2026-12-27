@@ -1,10 +1,11 @@
 name: imagex_flutter
 description: A reusable Flutter image widget for asset, network, SVG, file, memory, and base64 images with caching, retry, avatars, and a viewer.
-version: 0.1.0
+version: 0.1.1
 
 homepage: https://github.com/saurabhkumar-sk/imagex_flutter
 repository: https://github.com/saurabhkumar-sk/imagex_flutter
 issue_tracker: https://github.com/saurabhkumar-sk/imagex_flutter/issues
+documentation: https://saurabhkumar-sk.github.io/portfolio/projects/imagex-flutter
 
 environment:
   sdk: ^3.12.0

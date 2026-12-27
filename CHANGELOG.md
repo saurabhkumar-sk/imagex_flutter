@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1
+ └─ Added `documentation` metadata URL in `pubspec.yaml` pointing to the documentation site.
+
 ## 0.1.0
  ├─ **Breaking (SDK):** Raised minimum Dart SDK to `^3.12.0` and Flutter to `>=3.44.0` to support upgraded dependencies (`cached_network_image ^4.1.2`, `flutter_svg ^2.6.0`, `shimmer ^4.0.0`).
  ├─ Added `flutter_cache_manager ^3.6.0` as a direct dependency and disk caching for network SVGs on IO platforms (`CachedSvgNetworkLoader`).
