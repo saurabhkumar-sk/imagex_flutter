@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shimmer/shimmer.dart';
@@ -1486,41 +1486,44 @@ class _ImageXState extends State<ImageX> {
       );
     }
 
-    return Container(
-      width: widget.width,
-      height: widget.height,
+    return Material(
       color: bgColor,
-      alignment: Alignment.center,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final isCompact =
-              constraints.maxHeight < 72 || constraints.maxWidth < 72;
-          if (isCompact) {
-            return IconButton(
-              icon: Icon(Icons.refresh, color: iconColor, size: iconSize),
-              tooltip: 'Retry',
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
-              onPressed: () => _retry(config, source),
-            );
-          }
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                Icons.broken_image_outlined,
-                color: iconColor,
-                size: iconSize,
-              ),
-              const SizedBox(height: 4),
-              IconButton(
-                icon: Icon(Icons.refresh, color: iconColor, size: 20),
-                tooltip: 'Retry',
-                onPressed: () => _retry(config, source),
-              ),
-            ],
-          );
-        },
+      child: SizedBox(
+        width: widget.width,
+        height: widget.height,
+        child: Center(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isCompact =
+                  constraints.maxHeight < 72 || constraints.maxWidth < 72;
+              if (isCompact) {
+                return IconButton(
+                  icon: Icon(Icons.refresh, color: iconColor, size: iconSize),
+                  tooltip: 'Retry',
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                  onPressed: () => _retry(config, source),
+                );
+              }
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.broken_image_outlined,
+                    color: iconColor,
+                    size: iconSize,
+                  ),
+                  const SizedBox(height: 4),
+                  IconButton(
+                    icon: Icon(Icons.refresh, color: iconColor, size: 20),
+                    tooltip: 'Retry',
+                    onPressed: () => _retry(config, source),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
       ),
     );
   }
